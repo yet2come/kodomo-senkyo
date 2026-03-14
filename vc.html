@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>開票結果 - いきこども選挙</title>
+  <meta name="description" content="いきこども選挙 2024年4月14日 開票結果">
+  <link rel="icon" href="19b98dbfec25bb22e050979caca20eb0.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="bdd3ee4c35e577fe2a7d99dbba5df9a6.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="84ab6d8a47b362deacb4551933f81312.png" sizes="180x180">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .results-hero {
+      padding: 100px 24px 60px;
+      text-align: center;
+      background: linear-gradient(135deg, #304254 0%, #4d6a87 100%);
+      color: #fff;
+    }
+    .results-hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .results-hero .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 12px 32px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .back-link:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .results-section {
+      padding: 60px 0;
+    }
+
+    .voting-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .stat-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .stat-card.total {
+      background: #304254;
+      color: #fff;
+    }
+    .stat-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+    .stat-votes {
+      font-size: 2rem;
+      font-weight: 900;
+      display: block;
+    }
+    .stat-rate {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    .results-table th,
+    .results-table td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid rgba(48, 66, 84, 0.1);
+    }
+    .results-table th {
+      background: #304254;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .results-table th:first-child {
+      border-radius: 8px 0 0 0;
+    }
+    .results-table th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+    .results-table td {
+      font-size: 1rem;
+    }
+    .results-table tr:hover td {
+      background: rgba(48, 66, 84, 0.03);
+    }
+    .results-table .votes {
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+    .results-table .winner td {
+      background: rgba(231, 76, 60, 0.06);
+    }
+    .results-table .winner .votes {
+      color: #c0392b;
+    }
+    .bar-cell {
+      width: 40%;
+    }
+    .vote-bar {
+      height: 24px;
+      background: #4d6a87;
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    .winner .vote-bar {
+      background: #c0392b;
+    }
+    .blank-votes {
+      text-align: center;
+      color: #999;
+      font-size: 0.9rem;
+    }
+    .distribution-note {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .voting-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bar-cell {
+        display: none;
+      }
+    }
+    @media (max-width: 480px) {
+      .voting-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">いきこども選挙</a>
+      <ul class="nav-menu">
+        <li><a href="index.html">HOME</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="results-hero">
+    <h1>開票結果</h1>
+    <p class="subtitle">いきこども選挙 2024年4月14日</p>
+  </div>
+
+  <section class="results-section">
+    <div class="container">
+      <h2 class="section-heading">投票状況</h2>
+      <p class="distribution-note" style="margin-bottom: 24px;">投票引換券配布総数：2,522枚</p>
+
+      <div class="voting-stats">
+        <div class="stat-card">
+          <span class="stat-label">高校生</span>
+          <span class="stat-votes">48<small style="font-size:0.6em">票</small></span>
+          <span class="stat-rate">投票率 7.8%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">中学生</span>
+          <span class="stat-votes">88<small style="font-size:0.6em">票</small></span>
+          <span class="stat-rate">投票率 13.2%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">小学生</span>
+          <span class="stat-votes">200<small style="font-size:0.6em">票</small></span>
+          <span class="stat-rate">投票率 16.2%</span>
+        </div>
+        <div class="stat-card total">
+          <span class="stat-label">合計</span>
+          <span class="stat-votes">336<small style="font-size:0.6em">票</small></span>
+          <span class="stat-rate">投票率 13.3%</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">開票結果</h2>
+      <p class="distribution-note" style="margin-bottom: 24px;">届出順</p>
+
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>候補者名</th>
+            <th>得票数</th>
+            <th class="bar-cell"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>篠原 一生</td>
+            <td class="votes">99票</td>
+            <td class="bar-cell"><div class="vote-bar" style="width: 65.6%"></div></td>
+          </tr>
+          <tr>
+            <td>坂本 和久</td>
+            <td class="votes">36票</td>
+            <td class="bar-cell"><div class="vote-bar" style="width: 23.8%"></div></td>
+          </tr>
+          <tr class="winner">
+            <td>森 俊介</td>
+            <td class="votes">151票</td>
+            <td class="bar-cell"><div class="vote-bar" style="width: 100%"></div></td>
+          </tr>
+          <tr>
+            <td>出口 威智郎</td>
+            <td class="votes">49票</td>
+            <td class="bar-cell"><div class="vote-bar" style="width: 32.5%"></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="blank-votes">白票：1票</p>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="index.html" class="back-link" style="background: #304254; color: #fff;">← HOMEに戻る</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
